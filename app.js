@@ -9,15 +9,14 @@ function draw(){
  ctx.fillStyle='#dbc18e';ctx.fillRect(0,0,w,h);let seed=7;const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
  for(let i=0;i<16000;i++){let x=rand()*w,y=rand()*h;ctx.fillStyle=rand()>.5?'rgba(110,77,42,.028)':'rgba(255,249,221,.06)';ctx.fillRect(x,y,rand()*8+1,rand()*3+1)}
  ctx.strokeStyle='#a12c20';ctx.lineWidth=5;ctx.strokeRect(44,44,w-88,h-88);ctx.lineWidth=1.5;ctx.strokeRect(58,58,w-116,h-116);
- // Keep the original motif's shape; extract its dark marks and tint them vermilion.
- const img=images[data.design],item=library[data.design],tmp=document.createElement('canvas'),crop=item.crop||[0,0,img.naturalWidth,img.naturalHeight];tmp.width=crop[2];tmp.height=crop[3];const tc=tmp.getContext('2d',{willReadFrequently:true});tc.drawImage(img,...crop,0,0,tmp.width,tmp.height);const pixels=tc.getImageData(0,0,tmp.width,tmp.height);for(let i=0;i<pixels.data.length;i+=4){const r=pixels.data[i],g=pixels.data[i+1],b=pixels.data[i+2],lum=.299*r+.587*g+.114*b;const red=Math.max(0,r-g*1.14-40);let ink=Math.max(0,Math.min(1,(175-lum)/115));ink=Math.max(ink,Math.min(1,red/55));pixels.data[i]=145;pixels.data[i+1]=37;pixels.data[i+2]=28;pixels.data[i+3]=Math.round(pixels.data[i+3]*ink)}tc.putImageData(pixels,0,0);
- const box={x:105,y:110,w:790,h:900},scale=Math.min(box.w/tmp.width,box.h/tmp.height),iw=tmp.width*scale,ih=tmp.height*scale;ctx.drawImage(tmp,box.x+(box.w-iw)/2,box.y+(box.h-ih)/2,iw,ih);
+ // Original marks can contain writing, even when they resemble ornament.
+ // Do not transfer any original ink until a source has a verified clean mask.
  const chars=[...final.value.trim().replace(/\s+/g,' ')];ctx.fillStyle='#90261d';ctx.textAlign='center';ctx.textBaseline='middle';
- if(data.layout==='vertical' && chars.length<=8){const size=Math.min(58,180/chars.length),start=1035+(180-size*chars.length)/2+size/2;ctx.font=`600 ${size}px 'Noto Serif KR',serif`;chars.forEach((c,i)=>ctx.fillText(c,500,start+i*size));}
- else{const per=12,lines=[chars.slice(0,per).join(''),chars.slice(per,per*2).join('')].filter(Boolean);let size=65;ctx.font=`600 ${size}px 'Noto Serif KR',serif`;while(lines.some(line=>ctx.measureText(line).width>760)&&size>32){size-=2;ctx.font=`600 ${size}px 'Noto Serif KR',serif`}lines.forEach((line,i)=>ctx.fillText(line,500,lines.length===1?1120:1070+i*100,760));}
- ctx.strokeStyle='#9b2b20';ctx.lineWidth=3;ctx.strokeRect(465,1250,70,70);ctx.font='42px serif';ctx.fillText('願',500,1285);
+ const center=700;
+ if(data.layout==='vertical' && chars.length<=8){const size=Math.min(100,800/chars.length),start=center-(size*(chars.length-1))/2;ctx.font=`600 ${size}px 'Noto Serif KR',serif`;chars.forEach((c,i)=>ctx.fillText(c,500,start+i*size));}
+ else{const per=12,lines=[chars.slice(0,per).join(''),chars.slice(per,per*2).join('')].filter(Boolean);let size=70;ctx.font=`600 ${size}px 'Noto Serif KR',serif`;while(lines.some(line=>ctx.measureText(line).width>760)&&size>32){size-=2;ctx.font=`600 ${size}px 'Noto Serif KR',serif`}lines.forEach((line,i)=>ctx.fillText(line,500,center+(i-(lines.length-1)/2)*110,760));}
 }
-$('#apply').onclick=async()=>{if(!data||!short.value.trim()||!final.value.trim()){alert('두 문구를 모두 입력해 주세요.');return}try{await images[data.design].decode();if(document.fonts)await document.fonts.ready;draw()}catch(e){const error=$('#error');error.textContent='도안 이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';error.hidden=false;return}$('#empty').hidden=true;$('#result').hidden=false;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#apply').onclick=async()=>{if(!data||!short.value.trim()||!final.value.trim()){alert('두 문구를 모두 입력해 주세요.');return}if(document.fonts)await document.fonts.ready;draw();$('#empty').hidden=true;$('#result').hidden=false;$('#result').scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('#download').onclick=()=>{if(burning)return;preview.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='소원서.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)},'image/png')};
 $('#delete').onclick=()=>{
  if(burning)return;burning=true;$('#download').disabled=$('#delete').disabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?600:4200;
