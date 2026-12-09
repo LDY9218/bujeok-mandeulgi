@@ -23,6 +23,6 @@ npm start
 원본 글자와 문양을 구분하기 어려우므로 원본의 모든 표시를 제외하고 사용자가 확인한 문구만 종이에 배치합니다. 원본은 인쇄물 크기까지 충분한 고해상도는 아닙니다. AI의 일치 판정이나 번역은 사용자가 확인하고 수정해야 합니다. 생성된 소원은 Gemini API로 전송됩니다.
 
 추가된 자료:
-- 한국 보호 부적: [TalismanoCoreano](https://commons.wikimedia.org/wiki/File:TalismanoCoreano.jpg). Commons는 퍼블릭 도메인 미술품의 사진 재현으로 표기하지만, 미국 외 지역의 사진 재사용에는 제약이 있을 수 있습니다. 세 도안 가운데 하나를 잘라 사용하며 원본은 저해상도입니다. 개별 부적의 상세 용도는 확인되지 않았습니다.
+- 한국 보호 부적: [TalismanoCoreano](https://commons.wikimedia.org/wiki/File:TalismanoCoreano.jpg). Commons는 퍼블릭 도메인 미술품의 사진 재현으로 표기하지만, 미국 외 지역의 사진 재사용에는 제약이 있을 수 있습니다. 원본은 저해상도이며 현재 완성 부적에는 사용하지 않습니다. 개별 부적의 상세 용도는 확인되지 않았습니다.
 - 티베트 창포 부적: Emil Schlagintweit 저서의 도판, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Le_talisman_Changpo.jpg), 퍼블릭 도메인 표시.
 - 에티오피아 부적 자료집 도판: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ethiopian_magical_recipe_book.png), CC0 표시. 개별 소원과의 대응은 확인되지 않았습니다.
