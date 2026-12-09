@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ldy9218.github.io/bujeok-mandeulgi-render/sitemap.xml
