@@ -13,14 +13,14 @@ npm start
 
 브라우저에서 http://localhost:3000 을 엽니다. 선택 환경 변수 `PORT`로 포트를 바꿀 수 있습니다. 키는 서버 환경 변수에서만 읽으며 브라우저로 보내지 않습니다. 키를 코드나 저장소에 넣지 마세요. 실제 외부 운영 시 인증, 요청 제한과 비밀 관리가 필요합니다.
 
-`npm test`는 외부 호출 없이 서버 검증과 모의 Gemini 응답을 테스트합니다. 실제 Gemini 호출은 유효한 키와 해당 모델 접근 권한이 필요합니다.
+실제 Gemini 호출은 유효한 키와 해당 모델 접근 권한이 필요합니다.
 
 ## 도안 자료
 
-- 일본 쓰노다이시: Wolfgang Michel, 2012, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunodaishi_Myohoji.png). 저작권자가 전 세계 퍼블릭 도메인으로 제공하며 어떤 목적으로든 조건 없이 사용할 수 있다고 명시했습니다. 원본은 전통 참고 자료로만 사용합니다.
+- 일본 쓰노다이시: Wolfgang Michel, 2012, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunodaishi_Myohoji.png). 저작권자가 전 세계 퍼블릭 도메인으로 제공하며 어떤 목적으로든 조건 없이 사용할 수 있다고 명시했습니다. 원본에서 인물 그림을 분리하고 색을 붉게 바꾸어 사용합니다. 글자와 도장은 제외합니다.
 - 중국 영보경 부적: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lingbao_Talisman.gif), 영보오부서(靈寶五符序), 권 3. 자료 페이지는 중국에서 저작권이 만료되었다고 표시합니다. 다른 지역에서 사용할 때는 해당 지역의 저작권 상태를 별도로 확인하세요.
 
-원본 글자와 문양을 구분하기 어려우므로 원본의 모든 표시를 제외하고 사용자가 확인한 문구만 종이에 배치합니다. 원본은 인쇄물 크기까지 충분한 고해상도는 아닙니다. AI의 일치 판정이나 번역은 사용자가 확인하고 수정해야 합니다. 생성된 소원은 Gemini API로 전송됩니다.
+현재 제작 가능한 도안은 일본 쓰노다이시 한 종류입니다. 원본의 인물 그림과 사용자가 확인한 한자 문구를 배치합니다. 다른 자료는 참고만 합니다. 원본은 인쇄물 크기까지 충분한 고해상도는 아닙니다. AI의 일치 판정이나 번역은 사용자가 확인하고 수정해야 합니다. 생성된 소원은 Gemini API로 전송됩니다.
 
 추가된 자료:
 - 한국 보호 부적: [TalismanoCoreano](https://commons.wikimedia.org/wiki/File:TalismanoCoreano.jpg). Commons는 퍼블릭 도메인 미술품의 사진 재현으로 표기하지만, 미국 외 지역의 사진 재사용에는 제약이 있을 수 있습니다. 원본은 저해상도이며 현재 완성 부적에는 사용하지 않습니다. 개별 부적의 상세 용도는 확인되지 않았습니다.
